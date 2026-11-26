@@ -1,125 +1,59 @@
-<section class="menu-container" id="menu">
-  <div class="section-title" *ngIf="isMobile">
 
-    <div class="section-eyebrow">
-      <span></span>
-      OUR MENU
-      <span></span>
-    </div>
+<section class="menu-page" id="menu">
 
-    <h3>
-      The <strong>Menu</strong>
-    </h3>
+  <!-- WHITE MENU CONTENT -->
+  <main class="menu-main" id="menuCategories">
 
-    <div class="section-line"></div>
-
-  </div>
-  <!-- LEFT SIDEBAR -->
-  <aside class="menu-sidebar">
-
-
-
-    <ul class="menu-categories">
-      <li *ngFor="let cat of categories" [class.active]="selectedCategory === cat" (click)="selectCategory(cat)">
-        <span class="category-name">
-          {{ cat }}
-        </span>
-
-        <span class="category-arrow">→</span>
-      </li>
-    </ul>
-
-  </aside>
-
-
-  <!-- RIGHT CONTENT -->
-  <main class="menu-content">
-
-    <!-- HEADING + FILTERS -->
-    <div class="menu-heading">
-
-      <div class="heading-content">
-
-        <span class="menu-eyebrow">
-          Our Signature Selection
-        </span>
-
-        <h2>
-          {{ selectedCategory }}
-        </h2>
-
-        <div class="heading-line"></div>
-
+    <!-- CATEGORY INTRODUCTION -->
+    <div class="menu-intro">
+      <div class="menu-eyebrow">
+        <span></span>
+        OUR SIGNATURE SELECTION
+        <span></span>
       </div>
 
+      <h2>Find Your <strong>Favourite</strong></h2>
 
-      <!-- VEG / NON VEG FILTER -->
-      <div class="food-type-filter">
-
-        <button type="button" [class.active]="selectedFoodType === 'all'" (click)="selectFoodType('all')">
-          All
-        </button>
-
-        <button type="button" [class.active]="selectedFoodType === 'veg'" (click)="selectFoodType('veg')">
-          <span class="food-type-icon veg-icon"></span>
-          Veg
-        </button>
-
-        <button type="button" [class.active]="selectedFoodType === 'non-veg'" (click)="selectFoodType('non-veg')">
-          <span class="food-type-icon nonveg-icon"></span>
-          Non-Veg
-        </button>
-
-      </div>
-
+      <p>
+        Explore our handcrafted categories, made with fresh ingredients
+        and bold flavours.
+      </p>
     </div>
 
 
-    <!-- FOOD GRID -->
-    <div class="menu-grid">
+    <!-- CATEGORY CARDS: ONE IMAGE PER CATEGORY -->
+    <nav class="category-grid" aria-label="Menu categories">
 
-      <div #menuItem class="menu-item" *ngFor="let item of filteredItems; let itemIndex = index"
-        [class.menu-item-visible]="visibleItems.has(item.name)"
-        [style.--card-delay]="itemIndex * 70 + 'ms'">
+      <button
+        type="button"
+        class="category-card"
+        *ngFor="let cat of categories"
+        (click)="scrollToCategory(cat)"
+        [attr.aria-label]="'Explore ' + cat">
 
-        <article class="menu-card">
+        <div class="category-image">
+          <img
+            [src]="categoryImage(cat)"
+            [alt]="cat"
+            loading="lazy" />
 
-          <!-- IMAGE -->
-          <div class="menu-image-wrapper">
+          <span class="category-image-overlay"></span>
 
-            <img [src]="item.image" [alt]="item.name" loading="lazy" />
+          <span class="category-image-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </div>
 
-            <!-- FOOD TYPE -->
-            <span class="food-type-badge" [class.veg]="item.type === 'veg'" [class.nonveg]="item.type === 'non-veg'"
-              [attr.title]="
-                item.type === 'veg'
-                  ? 'Vegetarian'
-                  : 'Non-Vegetarian'
-              ">
-              <span class="food-type-dot"></span>
-            </span>
-
+        <div class="category-card-info">
+          <div>
+            <h3>{{ cat }}</h3>
           </div>
 
+        </div>
 
-          <!-- CARD CONTENT -->
-          <div class="menu-info">
+      </button>
 
-            <h4>
-              {{ item.name }}
-            </h4>
-
-            <p *ngIf="!isMobile">
-              {{ item.desc }}
-            </p>
-
-          </div>
-
-        </article>
-
-      </div>
-
-    </div>
+    </nav>
 
   </main>
 

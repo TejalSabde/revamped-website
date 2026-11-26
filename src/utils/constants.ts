@@ -10,7 +10,8 @@ export const thaneLocations: { name: string; link: string }[] = [
     { name: 'Badlapur', link: 'https://maps.app.goo.gl/CCk8MnNXrxq3Crzo7' },
     { name: 'Metro Mall, Kalyan', link: 'https://maps.app.goo.gl/ZUqJ8S9AxFrbCJvv9' },
     { name: 'Kalwa', link: 'https://maps.app.goo.gl/Nodcevm3uBMELEV5A' },
-    { name: 'Ambernath', link: 'https://maps.app.goo.gl/qkvqRETwQprTuemE8' }
+    { name: 'Ambernath', link: 'https://maps.app.goo.gl/qkvqRETwQprTuemE8' },
+    { name: 'Runwal, Dombivali', link: 'https://maps.app.goo.gl/sGcDrAmhzM4MKDE28' }
 ];
 export const mumbaiLocations = [
     { name: 'Parel', link: 'https://maps.app.goo.gl/a3jz9b8DVdJ4ygq77' },
@@ -26,7 +27,11 @@ export const mumbaiLocations = [
     { name: 'Mulund', link: 'https://maps.app.goo.gl/AjBETDL12Cj18BwEA' },
     { name: 'Vile Parle', link: 'https://maps.app.goo.gl/porGdeW65Xdg3Tea6' },
     { name: 'Khar', link: 'https://maps.app.goo.gl/Gbxp9ZB2ihqGakzm6' },
-    { name: 'Bhandup', link: 'https://maps.app.goo.gl/L4EWPU2oEW9UWDDL8' }
+    { name: 'Bhandup', link: 'https://maps.app.goo.gl/L4EWPU2oEW9UWDDL8' },
+    { name: 'Goregaon', link: 'https://maps.app.goo.gl/QAjhVL3jSHWKMs7h8' },
+    { name: 'Borivali', link: 'https://maps.app.goo.gl/HJJpGkLfgQMbcxza9' },
+    { name: 'Fort, CSMT', link: 'https://maps.app.goo.gl/ropTh76wM9kWJ8uj7' }
+
 ];
 export const naviMumbaiLocations = [
     { name: 'Airoli', link: 'https://maps.app.goo.gl/HVcJvfA7LBzVe4gM6' },

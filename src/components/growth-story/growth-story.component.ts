@@ -1,8 +1,6 @@
 import {
-  AfterViewInit,
   Component,
   ElementRef,
-  HostListener,
   OnInit,
   OnDestroy,
   ViewChild
@@ -23,12 +21,10 @@ import {
 export class GrowthStoryComponent implements OnInit, OnDestroy {
 
   isMobile = window.innerWidth <= 990;
-  length: number = 0;
-
   growthStory = [
     {
       year: "2019 - 2022",
-      summary: "3 Outlets, 19 Franchises",
+      summary: "3 Outlets, 8 Franchises",
       events: [
         {
           month: "MARCH 2019",
@@ -74,7 +70,7 @@ export class GrowthStoryComponent implements OnInit, OnDestroy {
         },
         {
           month: "NOVEMBER 2021",
-          title: "FRANCHISE",
+          title: "OUTLET NO. 4",
           description: "THANE STATION"
         },
         {
@@ -85,23 +81,24 @@ export class GrowthStoryComponent implements OnInit, OnDestroy {
         {
           month: "JANUARY 2022",
           title: "FRANCHISE",
-          description: "KHARGHAR"
+          description: "DOMBIVALI"
         },
         {
           month: "JANUARY 2022",
           title: "FRANCHISE",
-          description: "DADAR"
+          description: "KHARGHAR"
         },
         {
           month: "FEBRUARY 2022",
           title: "FRANCHISE",
-          description: "POWAI"
+          description: "DADAR"
         },
         {
           month: "SEPTEMBER 2022",
           title: "FRANCHISE",
-          description: "DOMBIVALI"
-        }
+          description: "POWAI"
+        },
+
       ]
     },
 
@@ -154,7 +151,7 @@ export class GrowthStoryComponent implements OnInit, OnDestroy {
 
     {
       year: 2024,
-      summary: "9 Franchises",
+      summary: "1 Outlet, 8 Franchises",
       events: [
         {
           month: "JANUARY",
@@ -193,7 +190,7 @@ export class GrowthStoryComponent implements OnInit, OnDestroy {
         },
         {
           month: "OCTOBER",
-          title: "FRANCHISE",
+          title: "OUTLET NO. 4",
           description: "KALWA"
         },
         {
@@ -215,7 +212,7 @@ export class GrowthStoryComponent implements OnInit, OnDestroy {
         },
         {
           month: "APRIL",
-          title: "OUTLET NO. 4",
+          title: "OUTLET NO. 5",
           description: "SINHAGAD ROAD, PUNE"
         },
         {
@@ -225,7 +222,7 @@ export class GrowthStoryComponent implements OnInit, OnDestroy {
         },
         {
           month: "JULY",
-          title: "OUTLET NO. 5",
+          title: "OUTLET NO. 6",
           description: "KHAR"
         },
         {
@@ -248,12 +245,27 @@ export class GrowthStoryComponent implements OnInit, OnDestroy {
 
     {
       year: 2026,
-      summary: "1 Franchise",
+      summary: "4 Franchises",
       events: [
         {
           month: "FEBRUARY",
           title: "FRANCHISE",
-          description: "DOMBIVALI"
+          description: "RUNWAL, DOMBIVALI"
+        },
+        {
+          month: "SEPTEMBER",
+          title: "FRANCHISE",
+          description: "BORIVALI"
+        },
+        {
+          month: "OCTOBER",
+          title: "FRANCHISE",
+          description: "GOREGAON"
+        },
+        {
+          month: "NOVEMBER",
+          title: "FRANCHISE",
+          description: "FORT, CSMT"
         }
       ]
     }
@@ -269,61 +281,47 @@ export class GrowthStoryComponent implements OnInit, OnDestroy {
   isIntroVisible = false;
 
   @ViewChild('growthIntro') growthIntro!: ElementRef<HTMLElement>;
-  @ViewChild('path') animatedPath!: ElementRef;
   @ViewChild('transitionVideo') transitionVideo!: ElementRef<HTMLVideoElement>;
   private introObserver?: IntersectionObserver;
 
-ngAfterViewInit(): void {
+  ngAfterViewInit(): void {
 
-  if (this.transitionVideo) {
-    const video = this.transitionVideo.nativeElement;
+    if (this.transitionVideo) {
+      const video = this.transitionVideo.nativeElement;
 
-    // Explicitly set muted because some mobile browsers
-    // don't reliably interpret the HTML muted attribute.
-    video.muted = true;
-    video.defaultMuted = true;
+      // Explicitly set muted because some mobile browsers
+      // don't reliably interpret the HTML muted attribute.
+      video.muted = true;
+      video.defaultMuted = true;
 
-    video.play()
-      .then(() => {
-        console.log('Video started playing');
-      })
-      .catch(error => {
-        console.log('Autoplay blocked:', error);
-      });
+      video.play()
+        .then(() => {
+          console.log('Video started playing');
+        })
+        .catch(error => {
+          console.log('Autoplay blocked:', error);
+        });
+    }
+
+    this.introObserver = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        this.isIntroVisible = true;
+        this.introObserver?.disconnect();
+      }
+    }, { threshold: 0.2 });
+
+    this.introObserver.observe(this.growthIntro.nativeElement);
   }
 
-  this.introObserver = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) {
-      this.isIntroVisible = true;
-      this.introObserver?.disconnect();
-    }
-  }, { threshold: 0.2 });
-
-  this.introObserver.observe(this.growthIntro.nativeElement);
-}
-
-ngOnDestroy(): void {
-  this.introObserver?.disconnect();
-}
+  ngOnDestroy(): void {
+    this.introObserver?.disconnect();
+  }
 
   ngOnInit(): void {
 
     // Automatically assign sequential franchise numbers
     this.assignFranchiseNumbers();
 
-    setTimeout(() => {
-
-      // Get the total length of the path
-      if (this.animatedPath) {
-        this.length =
-          this.animatedPath.nativeElement.getTotalLength();
-      }
-
-      // Set initial state of the path
-      // this.animatedPath.nativeElement.style.strokeDasharray = '900, 900';
-      // this.animatedPath.nativeElement.style.strokeDashoffset = '900';
-
-    }, 2000);
   }
 
   /**
@@ -365,20 +363,10 @@ ngOnDestroy(): void {
     const desc = description.toLowerCase();
 
     const location = this.allLocations.find(loc =>
-      desc.includes(loc.name.toLowerCase())
+      desc === loc.name.toLowerCase()
     );
 
     return location ? location.link : null;
   }
 
-  @HostListener('window:scroll', ['$event'])
-  onScroll(event: Event): void {
-
-    // if (window.scrollY > 700) {
-    //   let value = window.scrollY - 700;
-    //   let offsetVal = (900 - value).toString();
-    //   this.animatedPath.nativeElement.style.strokeDashoffset = offsetVal;
-    // }
-
-  }
 }

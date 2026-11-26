@@ -1,3 +1,12 @@
+<!-- Paste INSIDE the hero wrapper: the element that holds the slides AND the
+     "Premium Ingredients / Freshly Grilled..." card. It must be position: relative. -->
+<a class="hero-cta"
+   href="https://forms.gle/ZQvkpf1WiUQeHGW89"
+   target="_blank"
+   rel="noopener">
+  <span>Apply for Franchise</span>
+  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+</a>
 <header id="header" class="fixed-top nav-bar-bg" [ngClass]="{'header-scrolled': isHeaderScrolled}">
   <div class="ps-4 d-flex align-items-center pe-4">
 
@@ -13,9 +22,12 @@
     <nav id="navbar" class="navbar" [ngClass]="{'mobile-navbar':isMobile,'desktop-navbar':!isMobile}"
       [class.scrolled]="isHeaderScrolled">
       <ul>
+        <!-- NEW: gold line + diamond ornament (mobile menu only) -->
+        <li *ngIf="isMobile" class="menu-ornament" aria-hidden="true"><span></span></li>
+
         <li><a class="nav-link scrollto" (click)="close()" [class.active]="isActive('#home')" routerLink="/"
             fragment="home">Home</a></li>
-        <li><a class="nav-link scrollto" target="_blank" href="https://forms.gle/ZQvkpf1WiUQeHGW89">Franchise Form</a>
+        <li><a class="nav-link scrollto" target="_blank" href="https://forms.gle/ZQvkpf1WiUQeHGW89">Franchise Form</a></li>
         <li><a class="nav-link scrollto" (click)="close()" [class.active]="isActive('#menu')" routerLink="/home"
             fragment="menu">Menu</a></li>
         <li><a class="nav-link scrollto" (click)="close()" routerLink="gallery" routerLinkActive="active">Gallery</a>
@@ -23,7 +35,7 @@
         <li><a class="nav-link scrollto" (click)="close()" [class.active]="isActive('#team')" routerLink="/home"
             fragment="team">Founders</a></li>
 
-        <li class="dropdown"><a (click)="onDropdownClick($event)" routerLink="/" fragment="about"><span>About Us</span>
+        <li class="dropdown"><a (click)="onDropdownClick()" routerLink="/" fragment="about"><span>About Us</span>
             <i class="bi bi-chevron-down"></i></a>
           <ul id="dropdown-ul">
             <li><a class="nav-link scrollto" (click)="close()" [class.active]="isActive('#about')" routerLink="/home"
@@ -34,16 +46,18 @@
                 routerLink="/home" fragment="brandPresence">Brand Presence</a></li>
             <li><a class="nav-link scrollto" (click)="close()" routerLink="businessHighlights"
                 routerLinkActive="active">Business Highlights</a></li>
-            <!-- <li><a href="#">Drop Down 4</a></li> -->
           </ul>
         </li>
 
+        <!-- CHANGED: added download icon -->
         <li *ngIf="isMobile"><a class="getstarted scrollto" href="./assets/docs/Shawarmaji Brochure_April 2025.pdf"
-            target="_blank">Download Brochure</a></li>
+            target="_blank"><i class="bi bi-download"></i>Download Brochure</a></li>
+
+        <!-- NEW: tagline at the bottom of the mobile menu -->
+        <li *ngIf="isMobile" class="menu-tagline">Bold flavors. Perfectly combined.</li>
       </ul>
       <i class="bi bi-list mobile-nav-toggle" id="navIcon" (click)="checkForMobile();"></i>
     </nav><!-- .navbar -->
 
   </div>
-  <!-- Premium Features Section -->
 </header>

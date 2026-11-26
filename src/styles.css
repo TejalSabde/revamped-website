@@ -4,16 +4,23 @@
   font-family: 'American Purpose';
   font-style: normal;
   font-weight: 400;
-  src: local('American Purpose'), url('./assets/fonts//American Purpose.woff') format('woff');
+  font-display: swap;
+  src: local('American Purpose'),
+    url('./assets/fonts/american-purpose/American Purpose.otf') format('opentype'),
+    url('./assets/fonts/american-purpose/American Purpose.ttf') format('truetype');
 }
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
-
-
 
 body {
-  /* font-family: "Open Sans", sans-serif; */
-  font-family: Georgia, "Times New Roman", serif !important;
+  font-family: 'American Purpose', sans-serif !important;
   color: #444444;
+}
+
+body *:not(.bi):not([class^="bi-"]):not([class*=" bi-"]):not(.bx):not([class^="bx-"]):not([class*=" bx-"]):not(.lg-icon):not(.slick-arrow) {
+  font-family: 'American Purpose', sans-serif;
+}
+
+.plus-icon {
+  font-family: Arial, sans-serif !important;
 }
 
 a {
@@ -32,8 +39,7 @@ h3,
 h4,
 h5,
 h6 {
-  /* font-family: "Jost", sans-serif; */
-  font-family: 'American-Purpose';
+  font-family: 'American Purpose', sans-serif !important;
 }
 
 /*--------------------------------------------------------------
@@ -2399,7 +2405,7 @@ h6 {
 .navbar .dropdown ul {
   display: block;
   position: absolute;
-  left: 15px;
+  left: -5rem;
   top: calc(100% + 30px);
   margin: 0;
   padding: 10px 0;

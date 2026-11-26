@@ -35,7 +35,6 @@ export class BrandPresenseComponent implements AfterViewInit, OnDestroy {
   private outletCardsChangeSubscription?: Subscription;
 
   allLocations = [...firstEight, ...remaining];
-  isMobile = window.innerWidth <= 990;
   searchText = "";
   isFindingLocation = false;
   locationError = "";

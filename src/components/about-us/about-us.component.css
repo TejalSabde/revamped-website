@@ -238,7 +238,6 @@
     }
 
     .about-card {
-        width: 55%;
         padding: 22px 18px;
         border-radius: 10% 0% 10% 0%;
         position: relative;
@@ -287,5 +286,9 @@
         top: 65%;
         left: 120%;
     }
+}
+
+.plus-icon {
+  font-family: Arial, sans-serif !important;
 }
 

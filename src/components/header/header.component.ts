@@ -1,5 +1,5 @@
-import { Component, ElementRef, HostListener, OnInit, Renderer2 } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, HostListener, OnInit, Renderer2 } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 
 const selectHeader: any = document.querySelector('#header') as HTMLElement;
@@ -16,7 +16,7 @@ export class HeaderComponent implements OnInit {
   isHeaderScrolled: boolean = false;
   activeSection: string = '';
   fragment: string | null = '';
-  constructor(private router: Router, private renderer: Renderer2, public route: ActivatedRoute) { }
+  constructor(private renderer: Renderer2, public route: ActivatedRoute) { }
 
   /**
    * Toggle .header-scrolled class to #header when page is scrolled
@@ -59,23 +59,6 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-
-  /**
- * Scrolls to an element with header offset
- */
-  scrollTo(el: string): void {
-    let header = document.querySelector('#header') as HTMLElement;
-    let offset = header.offsetHeight;
-
-    let element = document.querySelector(el) as HTMLElement;
-    if (element) {
-      let elementPos = element.offsetTop;
-      window.scrollTo({
-        top: elementPos - offset,
-        behavior: 'smooth'
-      });
-    }
-  }
 
   isActive(sectionId: string): boolean {
     return this.activeSection.includes(sectionId);
@@ -122,7 +105,7 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  onDropdownClick(event: Event) {
+  onDropdownClick() {
     let l_size_laptop = window.innerWidth <= 1024;
     if (this.isMobile || l_size_laptop) {
       const dd = document.getElementById('dropdown-ul');

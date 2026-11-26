@@ -1,230 +1,411 @@
-.mobile-nav-toggle {
-  color: #000;
-  font-size: 28px;
-  cursor: pointer;
+/* =========================================================
+   REPLACE the whole block "MOBILE / TABLET NAVBAR"
+   (from  @media (max-width: 1025px) { ...  down to its closing brace,
+   just above "SMALL MOBILE SCREENS") with everything below.
+   Everything else in your CSS stays as it is.
+========================================================= */
+
+/* Hidden on desktop (these two <li> only exist in the mobile menu) */
+.menu-ornament,
+.menu-tagline {
   display: none;
-  line-height: 0;
-  transition: 0.5s;
 }
 
-.mobile-nav-toggle.bi-x {
-  color: #fff;
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 1025px) {
+  #header > div {
+    justify-content: space-between;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .logo {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .header-text {
+    padding-left: 10px !important;
+    font-size: 22px;
+  }
+
   .mobile-nav-toggle {
+    display: block;
+    position: fixed;
+    right: 1rem;
+  }
+
+  /* Closed menu: hide its links */
+  .navbar:not(.navbar-mobile) > ul {
+    display: none;
+  }
+
+  /* ---------- Open menu: full-screen dark panel ---------- */
+  .navbar.navbar-mobile {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+    background: #120e0a;
+    z-index: 1000;
+  }
+
+  /* Close (X) button */
+  .navbar.navbar-mobile .mobile-nav-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: #f3e9d7;
+  }
+
+  /* Menu list sits right under the 75px header */
+  .navbar.navbar-mobile > ul {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 75px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    padding: 0 28px 32px;
+    overflow-y: auto;
+    list-style: none;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .navbar.navbar-mobile > ul > li {
+    display: block;
+    width: 100%;
+    flex-shrink: 0;
+    white-space: normal;
+    opacity: 0;
+    animation: menu-item-in 0.5s ease-out forwards;
+  }
+
+  .navbar.navbar-mobile > ul > li:nth-child(1) { animation-delay: 0.00s; }
+  .navbar.navbar-mobile > ul > li:nth-child(2) { animation-delay: 0.05s; }
+  .navbar.navbar-mobile > ul > li:nth-child(3) { animation-delay: 0.10s; }
+  .navbar.navbar-mobile > ul > li:nth-child(4) { animation-delay: 0.15s; }
+  .navbar.navbar-mobile > ul > li:nth-child(5) { animation-delay: 0.20s; }
+  .navbar.navbar-mobile > ul > li:nth-child(6) { animation-delay: 0.25s; }
+  .navbar.navbar-mobile > ul > li:nth-child(7) { animation-delay: 0.30s; }
+  .navbar.navbar-mobile > ul > li:nth-child(8) { animation-delay: 0.35s; }
+  .navbar.navbar-mobile > ul > li:nth-child(9) { animation-delay: 0.40s; }
+
+  /* ---------- Gold line + diamond ---------- */
+  .navbar.navbar-mobile > ul > li.menu-ornament {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 12px;
+    margin-bottom: 20px;
+  }
+
+  .menu-ornament::before,
+  .menu-ornament::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(243, 179, 24, 0.5);
+  }
+
+  .menu-ornament span {
+    width: 8px;
+    height: 8px;
+    background: #f3b318;
+    transform: rotate(45deg);
+  }
+
+  /* ---------- Main links ---------- */
+  .navbar.navbar-mobile > ul > li > a,
+  .navbar.navbar-mobile > ul > li > a:focus {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 64px;
+    padding: 0;
+    border-bottom: 1px solid rgba(243, 179, 24, 0.16);
+    color: #f3e9d7 !important;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .navbar.navbar-mobile > ul > li > a:hover,
+  .navbar.navbar-mobile > ul > li > a.active,
+  .navbar.navbar-mobile > ul > li:hover > a {
+    color: #f3b318 !important;
+  }
+
+  /* Small diamond before the active page */
+  .navbar.navbar-mobile > ul > li > a.active::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-right: 12px;
+    background: #f3b318;
+    transform: rotate(45deg);
+  }
+
+  /* ---------- About Us chevron ---------- */
+  .navbar.navbar-mobile .dropdown > a .bi-chevron-down {
+    margin-left: auto;
+    font-size: 16px;
+    color: #f3b318;
+  }
+
+  .navbar.navbar-mobile .dropdown:has(> .dropdown-active) > a .bi-chevron-down {
+    transform: rotate(180deg);
+  }
+
+  /* ---------- About Us sub-menu ---------- */
+  .navbar.navbar-mobile .dropdown > ul {
+    display: none;
+    position: static;
+    min-width: 0;
+    margin: 0;
+    padding: 6px 0 10px 16px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+
+  .navbar.navbar-mobile .dropdown > .dropdown-active {
     display: block;
   }
 
-  .navbar ul {
-    display: none;
+  .navbar.navbar-mobile .dropdown ul li {
+    min-width: 0;
+  }
+
+  .navbar.navbar-mobile .dropdown ul a {
+    display: flex;
+    justify-content: flex-start;
+    height: auto;
+    padding: 11px 0;
+    border: 0;
+    color: #b3a68f !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .navbar.navbar-mobile .dropdown ul a:hover,
+  .navbar.navbar-mobile .dropdown ul a.active {
+    color: #f3b318 !important;
+  }
+
+  /* ---------- Download Brochure: solid gold button ---------- */
+  .navbar.navbar-mobile > ul > li:has(> .getstarted) {
+    margin-top: 36px;
+  }
+
+  .navbar.navbar-mobile > ul > li > a.getstarted {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: 28px;
+    background: #f3b318;
+    color: #1a120a !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .navbar.navbar-mobile > ul > li > a.getstarted:hover {
+    background: #ffc93c;
+    color: #1a120a !important;
+  }
+
+  /* ---------- Tagline ---------- */
+  .navbar.navbar-mobile > ul > li.menu-tagline {
+    display: block;
+    margin-top: auto;
+    padding-top: 40px;
+    text-align: center;
+    color: #b3a68f;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 500;
   }
 }
 
-.navbar-mobile {
-  position: fixed;
-  overflow: hidden;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  background: #000000a6;
-  transition: 0.3s;
-  z-index: 999;
+/* Short phones: tighten the rows so everything fits */
+@media (max-width: 1025px) and (max-height: 700px) {
+  .navbar.navbar-mobile > ul > li > a { height: 54px; font-size: 26px; }
+  .navbar.navbar-mobile > ul > li:has(> .getstarted) { margin-top: 24px; }
 }
 
-.navbar-mobile .mobile-nav-toggle {
-  position: absolute;
-  top: 15px;
-  right: 15px;
+@media (prefers-reduced-motion: reduce) {
+  .navbar.navbar-mobile > ul > li { animation: none; opacity: 1; }
 }
 
-.navbar-mobile ul {
-  display: block;
-  position: absolute;
-  top: 55px;
-  right: 15px;
-  bottom: 15px;
-  left: 15px;
-  padding: 10px 0;
-  border-radius: 10px;
-  background-color: #fff;
-  overflow-y: auto;
-  transition: 0.3s;
-}
-
-.navbar-mobile a,
-.navbar-mobile a:focus {
-  padding: 10px 20px;
-  font-size: 15px;
-  color: black !important;
-}
-
-.navbar-mobile a:hover,
-.navbar-mobile .active,
-.navbar-mobile li:hover>a {
-  color: #f3b318;
-}
-
-.navbar-mobile .getstarted,
-.navbar-mobile .getstarted:focus {
-  margin: 15px;
-  color: black;
-}
-
-.navbar-mobile .dropdown ul li {
-  min-width: 200px;
-}
-
-.navbar-mobile .dropdown ul a {
-  padding: 10px 20px;
-}
-
-.navbar-mobile .dropdown ul a i {
-  font-size: 12px;
-}
-
-.navbar-mobile .dropdown ul a:hover,
-.navbar-mobile .dropdown ul .active:hover,
-.navbar-mobile .dropdown ul li:hover>a {
-  color: #f3b318;
-}
-
-.navbar-mobile .dropdown>.dropdown-active {
-  display: block;
-  visibility: visible !important;
-}
-
-.navbar .dropdown:hover>ul {
-  opacity: 1;
-  top: 100%;
-  visibility: visible;
-}
-
-.navbar .dropdown .dropdown ul {
-  top: 0;
-  left: calc(100% - 30px);
-  visibility: hidden;
-}
-
-.navbar .dropdown .dropdown:hover>ul {
-  opacity: 1;
-  top: 0;
-  left: 100%;
-  visibility: visible;
-}
-
-@media (max-width: 1366px) {
-  .navbar .dropdown .dropdown ul {
-    left: -90%;
+/* =========================================================
+   DESKTOP NAVBAR FIX
+   Paste at the very END of your header CSS (after all other rules).
+   The nav now sits next to the logo instead of floating over it.
+========================================================= */
+@media (min-width: 1026px) {
+  #header > div {
+    gap: 24px;
   }
 
-  .navbar .dropdown .dropdown:hover>ul {
-    left: -100%;
+  .logo {
+    flex-shrink: 0;
+  }
+
+  .header-text {
+    white-space: nowrap;
+  }
+
+  /* Normal flow, pushed to the right: it can never overlap the logo */
+  #header .navbar {
+    position: static;
+    margin-left: auto;
+    margin-right: 26%;
+    flex-shrink: 0;
+  }
+
+  #header .navbar > ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: auto;
+    gap: 5px;
+  }
+
+  #header .navbar > ul > li {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+  }
+
+  /* Mobile-only extras never show on desktop */
+  #header .menu-ornament,
+  #header .menu-tagline {
+    display: none !important;
   }
 }
 
-.navbar .dropdown ul {
-  display: block;
-  position: absolute;
-  left: 15px;
-  top: calc(100% + 30px);
-  margin: 0;
-  padding: 10px 0;
-  z-index: 99;
-  opacity: 0;
-  visibility: hidden;
-  background: #fff;
-  box-shadow: 0px 0px 30px rgba(127, 137, 161, 0.25);
-  transition: 0.3s;
-  border-radius: 4px;
+/* Narrower laptops: tighten a little so everything still fits */
+@media (min-width: 1026px) and (max-width: 1250px) {
+  .logo {
+    margin-left: 2% !important;
+  }
+
+  #header .navbar {
+    margin-right: 2%;
+  }
+
+  #header .navbar a {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
 }
 
-.navbar .dropdown ul li {
-  min-width: 200px;
-}
-
-.navbar .dropdown ul a {
-  padding: 10px 20px;
-  font-size: 14px;
-  text-transform: none;
-  font-weight: 500;
-  color: #0c3c53;
-}
-
-.navbar .dropdown ul a i {
-  font-size: 12px;
-}
-
-.navbar .dropdown ul a:hover,
-.navbar .dropdown ul .active:hover,
-.navbar .dropdown ul li:hover>a {
-  color: #f3b318;
-}
-
-.navbar-mobile .dropdown ul {
-  position: static !important;
+/* Hidden on desktop (your navbar already has the "Franchise Form" link) */
+.hero-cta {
   display: none;
-  margin: 10px 20px;
-  padding: 10px 0;
-  z-index: 99;
-  opacity: 1;
-  visibility: visible;
-  background: #fff;
-  box-shadow: 0px 0px 30px rgba(127, 137, 161, 0.25);
 }
 
-.header-scrolled {
-  background: #00000066
-}
-
-.header-scrolled > div {
-  animation: header-menu-reveal 0.45s ease-out both;
-}
-
-@keyframes header-menu-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
+@media (max-width: 1025px) {
+  /* The hero wrapper must be the positioning parent. Replace .hero with your
+     wrapper's real class name if it is different. */
+  .hero {
+    position: relative;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .hero-cta {
+    /* Raise or lower the button by changing this one number */
+    --cta-bottom: 112px;
+    --gold: #f3b318;
+    --glass: rgba(16, 12, 8, 0.8);
+
+    position: absolute;
+    left: 50%;
+    bottom: var(--cta-bottom);
+    transform: translateX(-50%);
+    z-index: 5;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 30px;
+    white-space: nowrap;
+    text-decoration: none;
+
+    /* Dark frosted glass with a fine gold double border */
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    box-shadow:
+      inset 0 0 0 3px rgba(16, 12, 8, 0.9),
+      inset 0 0 0 4px rgba(243, 179, 24, 0.38),
+      0 8px 22px rgba(0, 0, 0, 0.5);
+
+    color: var(--gold);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    transition: background 0.3s ease, color 0.3s ease;
   }
-}
 
-/* Default color (before scroll) */
-.navbar {
-  color: #000;
-  /* or your default */
-  transition: background 0.3s ease, color 0.3s ease;
-  position: absolute;
-  right: 5%;
-}
+  /* Small gold diamonds on the left and right edges */
+  .hero-cta::before,
+  .hero-cta::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    border: 2px solid #100c08;
+    outline: 1px solid var(--gold);
+    transform: translateY(-50%) rotate(45deg);
+  }
 
-.desktop-navbar{
-  
-    color: #000;
-  /* or your default */
-  transition: background 0.3s ease, color 0.3s ease;
-}
-.mobile-navbar {
-  position: fixed;
-  /* right: 10%; */
-}
+  .hero-cta::before { left: -6px; }
+  .hero-cta::after  { right: -6px; }
 
-.desktop-navbar {
-  position: absolute;
-  right: 25%;
-}
-
-/* After scroll */
-.navbar.scrolled {
-  color: #fff;
-}
-
-/* Dropdown icon */
-.navbar.scrolled .bi {
-  color: #fff;
+  .hero-cta:hover,
+  .hero-cta:focus-visible {
+    background: var(--gold);
+    color: #1a120a;
+  }
 }

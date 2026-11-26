@@ -1,7 +1,5 @@
-import { Component, OnInit, VERSION, ViewEncapsulation } from "@angular/core";
-import { BeforeSlideDetail } from 'lightgallery/lg-events';
+import { Component, OnInit, ViewEncapsulation } from "@angular/core";
 import lgZoom from 'lightgallery/plugins/zoom';
-import lgThumbnail from 'lightgallery/plugins/thumbnail';
 import lightGallery from "lightgallery";
 
 @Component({
@@ -13,7 +11,6 @@ import lightGallery from "lightgallery";
 export class GallaryComponent implements OnInit {
 
 
-  name = "Angular " + VERSION.major;
   galleryImages = [
   // Shawarmas
   'https://res.cloudinary.com/dcksetrok/image/upload/f_auto,q_auto,w_600,c_fill/v1779120041/peri_peri_chicken_shawarma.jpg',
