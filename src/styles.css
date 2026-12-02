@@ -11,13 +11,14 @@
 }
 
 body {
-  font-family: 'American Purpose', sans-serif !important;
+  font-family: Georgia, "Times New Roman", serif !important;
   color: #444444;
 }
 
-body *:not(.bi):not([class^="bi-"]):not([class*=" bi-"]):not(.bx):not([class^="bx-"]):not([class*=" bx-"]):not(.lg-icon):not(.slick-arrow) {
-  font-family: 'American Purpose', sans-serif;
-}
+/*
+  Keep the decorative American Purpose font limited to headings.
+  Component and element styles for normal text use the site's original fonts.
+*/
 
 .plus-icon {
   font-family: Arial, sans-serif !important;
@@ -1324,7 +1325,7 @@ h6 {
   border-radius: 50px;
   transition: 0.5s;
   margin: 10px;
-  border: 2px solid black;
+  border: 1px solid black;
   color: black;
 }
 
@@ -1357,9 +1358,6 @@ h6 {
   }
 
 }
-
-
-
 
 /*--------------------------------------------------------------
   # Portfolio
@@ -2451,4 +2449,25 @@ h6 {
   .desktop-navbar {
     right: 12%;
   }
+}
+
+.header-text,
+#header .navbar a,
+#header .navbar a:focus,
+#header .navbar .dropdown ul a,
+#header .navbar-mobile a,
+#header .navbar-mobile a:focus,
+.category-card h3,
+.category-section-heading h3,
+.menu-info h4,
+.menu-eyebrow,
+#footer .footer-contact h3 {
+  font-family: 'American Purpose', sans-serif !important;
+}
+
+.brochure-btn,
+.hero-cta,
+.hero-cta span,
+.navbar.navbar-mobile > ul > li > a.getstarted {
+  font-family: 'American Purpose', sans-serif !important;
 }

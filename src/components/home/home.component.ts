@@ -23,7 +23,7 @@ export class HomeComponent {
   ];
 
   downloadBrochure() {
-    window.open('./assets/docs/Shawarmaji Brochure_April 2025.pdf', '_blank');
+    window.open('./assets/docs/Shawarmaji Brochure_Nov 2026.pdf', '_blank');
   }
 
 }
